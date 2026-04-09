@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #0f111a;
+  --color-foreground: #eceff4;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-accent: #8b5cf6;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  /* Subdued noise / blur effect base */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.15), transparent 25%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* Base Glassmorphism utility classes to be kept in CSS */
+@utility glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* jsondiffpatch custom dark theme colors / Overrides */
+.jsondiffpatch-delta {
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.jsondiffpatch-added .jsondiffpatch-property-name, 
+.jsondiffpatch-added .jsondiffpatch-value {
+  background-color: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+}
+.jsondiffpatch-deleted .jsondiffpatch-property-name, 
+.jsondiffpatch-deleted .jsondiffpatch-value {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  text-decoration: line-through;
+}
+.jsondiffpatch-modified .jsondiffpatch-right-value {
+  background-color: rgba(34, 197, 94, 0.2) !important;
+  color: #4ade80 !important;
+}
+.jsondiffpatch-modified .jsondiffpatch-left-value {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  text-decoration: line-through;
 }
